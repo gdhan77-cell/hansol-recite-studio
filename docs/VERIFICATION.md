@@ -52,9 +52,20 @@ $ node --test tests/
   수정: `avc1+aac MP4 → WebM(VP9/Opus) → WebM(VP8/Opus) → WebM → 일반 video/mp4`.
   → 진짜 H.264+AAC MP4를 지원하는 브라우저는 MP4, 아니면 널리 재생되는 WebM으로 저장한다. (소리 없는 디카시 영상은 H.264 MP4로 저장됨)
 
-## 4. 확인하지 못한 것
+## 4. GitHub Pages 라이브 확인 (2026-12-28 20:22 KST)
+
+주소: **https://gdhan77-cell.github.io/hansol-recite-studio/** (저장소 `gdhan77-cell/hansol-recite-studio`, public, `main` / root, HTTPS 적용, Pages `built`)
+
+- 받은 파일이 로컬과 해시까지 같음: `index.html`(26,386 B), `css/app.css`, `js/app.js`, `js/exporter.js`, `js/core/poems.js`, `manifest.webmanifest`, `sw.js`, `robots.txt`, 아이콘 3종 등 모두 HTTP 200 · 같은 SHA-256
+- 일반 방문자 컨텍스트(CSP 적용, 390×844): 로드 200 · `data-ready=1` · `noindex, nofollow` · 서비스 워커 등록(`…/hansol-recite-studio/`) · 콘솔 오류 0
+- 라이브 전체 흐름 Playwright 17개 항목 모두 통과:
+  - 5개 탭 가로 넘침 0 (데스크톱 1280×800 포함)
+  - 「진달래꽃」 → `tone.wav` 4초 → 자막 자동 배분 → 노을 그라디언트 + 저녁 노을 BGM → 내보내기 4.5초 → `한솔시낭송_진달래꽃_20261228.webm` 1,558,551 B (VP9 1080×1920 + Opus, 4.18초) 내려받기
+  - 디카시 사진+시 → PNG 1080×1350 109,740 B → 보관함에 영상 1·디카시 1 저장
+- 라이브 스크린샷: `tmp/recite-studio-shots/live_*.png` (홈·스튜디오 4단계·완성·보관함·데스크톱)
+
+## 5. 확인하지 못한 것
 
 - 실제 안드로이드폰·아이폰·삼성 인터넷·사파리·카카오톡 인앱 브라우저
 - 실제 AI 키로의 호출(모의 응답만)
-- 실제 GitHub Pages 주소의 동작 — 배포 뒤 별도 확인
 - 60~70대 사용자의 실제 사용성
